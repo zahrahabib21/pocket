@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pocket Classroom</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="icon" href="img/favicon_io (13)/android-chrome-192x192.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="img/favicon_io (13)/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="img/favicon_io (13)/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="img/favicon_io (13)/favicon-16x16.png">
+    <link rel="manifest" href="img/favicon_io (13)/site.webmanifest">
+</head>
+<body class="light">
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="container-fluid">
+            <a class="nav-brand" href="#">
+                <i class="bi bi-journal-bookmark"></i>
+                Pocket Classroom
+            </a>
+            
+            <div class="nav-tabs">
+                <button class="nav-tab active" data-tab="library">
+                    <i class="bi bi-collection"></i>
+                    Library
+                </button>
+                <button class="nav-tab" data-tab="author">
+                    <i class="bi bi-pencil-square"></i>
+                    Author
+                </button>
+                <button class="nav-tab" data-tab="learn">
+                    <i class="bi bi-mortarboard"></i>
+                    Learn
+                </button>
+            </div>
+
+            <div class="theme-toggle" id="themeToggle">
+                <i class="bi bi-moon"></i>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hidden File Input for Import -->
+    <input type="file" id="importFile" class="file-input" accept=".json">
+
+    <!-- Main Content -->
+    <div class="main-container">
+        <!-- Library Section -->
+        <section id="library" class="section active">
+            <div class="glass-card">
+                <div class="header">
+                    <h1 class="app-title">Your Learning Capsules</h1>
+                    <p class="app-subtitle">Create, import, export, and manage learning capsules. All data stays in your browser.</p>
+                </div>
+
+                <div class="capsules-grid" id="capsulesGrid">
+                    <!-- Capsules will be dynamically added here -->
+                </div>
+
+                <div class="quick-actions">
+                    <button class="quick-btn" id="newCapsuleBtn">
+                        <i class="bi bi-plus-circle"></i>
+                        New Capsule
+                    </button>
+                    <button class="quick-btn" id="importJsonBtn">
+                        <i class="bi bi-upload"></i>
+                        Import JSON
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Author Section -->
+        <section id="author" class="section">
+            <div class="glass-card">
+                <div class="header">
+                    <h1 class="app-title">Create Learning Capsule</h1>
+                    <p class="app-subtitle">Create notes, flashcards, and quizzes. Auto-saves locally.</p>
+                </div>
+
+                <div class="author-content">
+                    <!-- Simple Form Layout -->
+                    <div class="simple-form">
+                        <!-- Meta Section -->
+                        <div class="form-group">
+                            <label class="form-label">Title</label>
+                            <input type="text" class="form-input" id="metaTitle" placeholder="Enter capsule title">
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">Subject</label>
+                            <input type="text" class="form-input" id="metaSubject" placeholder="Enter subject">
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">Level</label>
+                            <div class="level-options">
+                                <div class="level-option" data-level="beginner">Beginner</div>
+                                <div class="level-option" data-level="intermediate">Intermediate</div>
+                                <div class="level-option" data-level="advanced">Advanced</div>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">Description</label>
+                            <input type="text" class="form-input" id="metaDescription" placeholder="1-2 sentences about this capsule...">
+                        </div>
+
+                        <div class="divider"></div>
+
+                        <!-- Notes Section -->
+                        <div class="form-group">
+                            <label class="form-label">Notes (one idea per line)</label>
+                            <textarea class="form-textarea" id="notesContent" placeholder="Enter your notes here, one idea per line..."></textarea>
+                            <div class="notes-hint">Each line will be treated as a separate note item.</div>
+                        </div>
+
+                        <div class="divider"></div>
+
+                        <!-- Flashcards Section -->
+                        <div class="flashcards-section">
+                            <h2 class="section-title">Flashcards</h2>
+                            
+                            <div class="flashcards-container" id="flashcardsContainer">
+                                <!-- Flashcard rows will be added here when clicking Add -->
+                            </div>
+                            
+                            <button class="add-flashcard" id="addFlashcardBtn">
+                                <i class="bi bi-plus-circle"></i>
+                                Add Flashcard
+                            </button>
+                        </div>
+
+                        <div class="divider"></div>
+
+                        <!-- Quiz Section -->
+                        <div class="quiz-section">
+                            <h2 class="section-title">Quiz</h2>
+                            
+                            <div class="quiz-container" id="quizContainer">
+                                <!-- Quiz questions will be added here when clicking Add -->
+                            </div>
+                            
+                            <button class="add-question" id="addQuestionBtn">
+                                <i class="bi bi-plus-circle"></i>
+                                Add Question
+                            </button>
+                        </div>
+
+                        <!-- Action Buttons -->
+                        <div class="action-buttons">
+                            <button class="btn-back" id="backBtn">
+                                Back
+                            </button>
+                            <button class="btn-save" id="saveCapsuleBtn">
+                                Save Capsule
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Learn Section -->
+        <section id="learn" class="section">
+            <div class="glass-card">
+                <div class="header">
+                    <h1 class="app-title">Learn Mode</h1>
+                    <p class="app-subtitle">Study a capsule in Notes, Flashcards, or Quiz mode.</p>
+                </div>
+
+                <!-- Learn Controls -->
+                <div class="learn-controls">
+                    <button class="learn-control-btn" id="changeCapsuleBtn">
+                        <i class="bi bi-arrow-left-right"></i>
+                        Change Capsule
+                    </button>
+                    <button class="learn-control-btn" id="exportCapsuleBtn">
+                        <i class="bi bi-download"></i>
+                        Export Capsule
+                    </button>
+                </div>
+
+                <div class="learn-content">
+                    <!-- Capsule Info -->
+                    <div id="activeCapsuleInfo" style="display: none;">
+                        <h3 id="activeCapsuleTitle" style="margin-bottom: 0.8rem;"></h3>
+                        <div class="capsule-meta" style="justify-content: center; margin-bottom: 1.5rem;">
+                            <span id="activeCapsuleSubject"></span>
+                            <span>•</span>
+                            <span id="activeCapsuleLevel" class="level-badge"></span>
+                        </div>
+                    </div>
+
+                    <!-- Mode Selection -->
+                    <div class="mode-selection" style="margin-bottom: 1.5rem;">
+                        <div class="mode-tabs">
+                            <button class="mode-tab" data-mode="notes">
+                                <i class="bi bi-journal"></i>
+                                Notes
+                            </button>
+                            <button class="mode-tab active" data-mode="flashcards">
+                                <i class="bi bi-card-checklist"></i>
+                                Flashcards
+                            </button>
+                            <button class="mode-tab" data-mode="quiz">
+                                <i class="bi bi-question-circle"></i>
+                                Quiz
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Placeholder when no capsule selected -->
+                    <div id="learnPlaceholder" class="learn-placeholder">
+                        <i class="bi bi-mortarboard" style="font-size: 3rem; margin-bottom: 0.8rem; display: block; color: var(--text-light);"></i>
+                        Select a capsule from Library to start learning
+                    </div>
+
+                    <!-- Notes Mode Content -->
+                    <div id="notesMode" class="learn-mode-content" style="display: none;">
+                        <div style="max-width: 500px; margin: 0 auto;">
+                            <h4 style="margin-bottom: 1rem; color: var(--text);">Study Notes</h4>
+                            
+                            <!-- Search Input -->
+                            <input type="text" class="search-input" id="notesSearch" placeholder="Search notes...">
+                            
+                            <!-- Progress and Stats -->
+                            <div class="stats-row">
+                                <span id="notesProgress">Note 1 of 0</span>
+                                <span id="notesKnownCount">Mastered: 0</span>
+                            </div>
+
+                            <!-- Current Note -->
+                            <div class="notes-container">
+                                <div class="note-content">
+                                    <span id="noteText">Select a capsule with notes to start</span>
+                                </div>
+                            </div>
+
+                            <!-- Navigation Controls -->
+                            <div class="control-buttons">
+                                <button class="control-btn btn-primary" id="nextNote">
+                                    Next <i class="bi bi-arrow-right"></i>
+                                </button>
+                                <button class="control-btn btn-accent" id="markNoteKnown">
+                                    <i class="bi bi-check-circle"></i>
+                                    I Know This
+                                </button>
+                                <button class="control-btn btn-secondary" id="markNoteUnknown">
+                                    <i class="bi bi-arrow-counterclockwise"></i>
+                                    Still Learning
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Flashcards Mode Content -->
+                    <div id="flashcardsMode" class="learn-mode-content" style="display: none;">
+                        <div class="flashcard-viewer" style="max-width: 450px; margin: 0 auto;">
+                            <!-- Progress and Stats -->
+                            <div class="stats-row">
+                                <span id="flashcardProgress">1 / 0</span>
+                                <span id="knownCount">Mastered: 0</span>
+                            </div>
+
+                            <!-- Flashcard Container -->
+                            <div class="flashcard-container">
+                                <div class="flashcard" id="currentFlashcard">
+                                    <div class="flashcard-front">
+                                        <div class="flashcard-content">
+                                            <span id="flashcardFrontText">Select a capsule with flashcards to start</span>
+                                        </div>
+                                    </div>
+                                    <div class="flashcard-back">
+                                        <div class="flashcard-content">
+                                            <span id="flashcardBackText">Back content will appear here</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div style="text-align: center; margin-bottom: 0.8rem; font-size: 0.7rem; color: var(--text-light);">
+                                <i class="bi bi-space"></i> Press space to flip • <i class="bi bi-arrow-right"></i> Press right arrow for next
+                                <br><i class="bi bi-bracket"></i> Use [ and ] to switch between modes
+                            </div>
+
+                            <!-- Navigation Controls -->
+                            <div class="control-buttons">
+                                <button class="control-btn btn-primary" id="nextFlashcard">
+                                    Next <i class="bi bi-arrow-right"></i>
+                                </button>
+                                <button class="control-btn btn-accent" id="markKnown">
+                                    <i class="bi bi-check-circle"></i>
+                                    I Know This
+                                </button>
+                                <button class="control-btn btn-secondary" id="markUnknown">
+                                    <i class="bi bi-arrow-counterclockwise"></i>
+                                    Still Learning
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Quiz Mode Content -->
+                    <div id="quizMode" class="learn-mode-content" style="display: none;">
+                        <div class="quiz-viewer" style="max-width: 500px; margin: 0 auto;">
+                            <!-- Quiz Progress -->
+                            <div class="quiz-progress" style="margin-bottom: 1.5rem;">
+                                <div class="stats-row">
+                                    <span id="quizProgress">Question 0 of 0</span>
+                                    <span id="quizScore">Score: 0%</span>
+                                </div>
+                                <div class="progress-container">
+                                    <div class="progress-bar" id="quizProgressBar" style="width: 0%;"></div>
+                                </div>
+                            </div>
+
+                            <!-- Quiz Question -->
+                            <div class="notes-container">
+                                <div class="note-content">
+                                    <h4 id="quizQuestionText" style="margin-bottom: 1rem; color: var(--text);">
+                                        Select a capsule with quiz questions to start
+                                    </h4>
+                                    <div class="quiz-options" id="quizOptions" style="display: grid; gap: 0.6rem;">
+                                        <!-- Options will be populated here -->
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Quiz Controls -->
+                            <div class="quiz-controls">
+                                <button class="control-btn btn-primary" id="submitAnswer">
+                                    Submit Answer
+                                </button>
+                                <button class="control-btn btn-primary" id="nextQuestion">
+                                    Next Question
+                                </button>
+                                <button class="control-btn btn-accent" id="restartQuiz">
+                                    <i class="bi bi-arrow-repeat"></i>
+                                    Restart Quiz
+                                </button>
+                            </div>
+
+                            <!-- Quiz Results -->
+                            <div id="quizResults" style="display: none; text-align: center; padding: 1.5rem; background: var(--secondary); border-radius: 10px;">
+                                <h4 style="margin-bottom: 0.8rem; color: var(--text);">Quiz Completed!</h4>
+                                <div id="finalScore" style="font-size: 1.5rem; font-weight: 800; color: var(--primary); margin-bottom: 0.8rem;"></div>
+                                <p id="performanceMessage" style="color: var(--text-light); font-size: 0.9rem;"></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Select Capsule Modal -->
+    <div id="capsuleSelectModal" class="modal-overlay">
+        <div class="glass-card" style="max-width: 450px; width: 90%; max-height: 70vh; overflow-y: auto;">
+            <div class="header">
+                <h3>Select a Capsule to Learn</h3>
+            </div>
+            <div style="padding: 1.5rem;">
+                <div id="capsuleSelectList" style="display: flex; flex-direction: column; gap: 0.8rem;">
+                    <!-- Capsules will be listed here -->
+                </div>
+                <div style="display: flex; gap: 0.8rem; justify-content: flex-end; margin-top: 1.5rem;">
+                    <button class="btn-back" id="closeSelectModal">
+                        Cancel
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/app.js"></script>
+</body>
+</html>

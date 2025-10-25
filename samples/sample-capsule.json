@@ -1,0 +1,31 @@
+{
+  "schema": "pocket-classroom/v1",
+  "id": "sample-capsule",
+  "createdAt": "2024-01-15T10:00:00.000Z",
+  "updatedAt": "2024-01-15T10:00:00.000Z",
+  "meta": {
+    "title": "Sample Biology Capsule",
+    "subject": "Biology",
+    "level": "beginner",
+    "description": "Basic biology concepts for beginners"
+  },
+  "notes": [
+    "Cells are the basic unit of life",
+    "DNA contains genetic information",
+    "Photosynthesis converts light to energy"
+  ],
+  "flashcards": [
+    {
+      "front": "What is mitosis?",
+      "back": "Cell division process"
+    }
+  ],
+  "quiz": [
+    {
+      "question": "Which organelle produces energy?",
+      "options": ["Nucleus", "Mitochondria", "Ribosome", "Golgi"],
+      "correctAnswer": 1,
+      "explanation": "Mitochondria is the powerhouse of the cell"
+    }
+  ]
+}
